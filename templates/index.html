@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stack">
+  {% for s in services %}
+  <section class="slab slab-{{ s|lower }}" id="card-{{ s }}" data-service="{{ s }}">
+    <div class="slab-head">
+      <h2 class="slab-title">{{ s|capitalize }}</h2>
+      <div class="slab-actions">
+        <span class="updated" id="updated-{{ s }}">—</span>
+        <button class="icon-btn refresh-btn" data-refresh="{{ s }}" aria-label="Refresh {{ s }}">
+          <svg viewBox="0 0 24 24" class="ico">
+            <path fill="currentColor" d="M12 6v3l4-4-4-4v3a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="slab-body">
+      <!-- status pill -->
+      <div class="pill" id="status-{{ s }}"></div>
+
+      <!-- hex servers -->
+      <div class="hex-grid" id="components-{{ s }}"></div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

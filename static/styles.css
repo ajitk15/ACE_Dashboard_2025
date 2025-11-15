@@ -1,0 +1,182 @@
+/* ======= Service Status Dashboard – Compact Hex UI ======= */
+:root{
+  --bg:#0b1020;           /* dark canvas */
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --ring:rgba(0,0,0,.25);
+  --green:#22c55e;        /* OK */
+  --red:#ef4444;          /* DOWN */
+  --amber:#f59e0b;
+
+  /* Section hues (Humana-friendly accents) */
+  --snap:#177ddc;         /* Snaplogic blue */
+  --ace:#f59e0b;          /* ACE orange */
+  --redis:#6366f1;        /* Redis indigo */
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif
+}
+
+/* ----- Page stack / spacing ----- */
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:0.9rem;                 /* compact between sections */
+  padding:1rem;
+}
+
+/* ----- Section (slab) card ----- */
+.slab{
+  border-radius:14px;         /* compact radius */
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+/* Gradient headers per product */
+.slab-snaplogic .slab-head{background:linear-gradient(90deg,var(--snap),#22b3d6)}
+.slab-ace       .slab-head{background:linear-gradient(90deg,var(--ace),#ff7f11)}
+.slab-redis     .slab-head{background:linear-gradient(90deg,var(--redis),#7c3aed)}
+
+/* ----- Compact header & body layout ----- */
+.slab-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.55rem 0.9rem;     /* tighter header */
+  color:#fff;
+  min-height:42px;
+}
+.slab-title{
+  margin:0;
+  font-size:0.95rem;          /* smaller title */
+  font-weight:600;
+  letter-spacing:0.2px;
+}
+.slab-actions{
+  display:flex;
+  align-items:center;
+  gap:0.4rem;
+}
+.updated{
+  font-size:0.8rem;           /* smaller timestamp */
+  color:#e6f3ffbb;
+}
+
+.slab-body{
+  padding:0.6rem 0.9rem 0.8rem;  /* tighter body */
+  background:rgba(255,255,255,0.03);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+
+/* ----- Refresh icon button (small) ----- */
+.icon-btn{
+  width:28px;                 /* smaller button */
+  height:28px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.25);
+  background:rgba(0,0,0,0.3);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; cursor:pointer;
+  box-shadow:0 4px 12px var(--ring);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.icon-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  background:rgba(0,0,0,0.45);
+}
+.icon-btn.loading .ico{animation:spin 1s linear infinite}
+.ico{width:14px; height:14px; stroke-width:1.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ----- Status pill ----- */
+.pill{
+  display:inline-flex; align-items:center; gap:.5rem;
+  padding:.35rem .7rem;
+  border-radius:999px;
+  font-weight:600; font-size:.9rem;
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff; margin-bottom:.65rem;
+}
+.pill.ok { background:rgba(34,197,94,.15);  border-color:rgba(34,197,94,.35) }
+.pill.err{ background:rgba(239,68,68,.15);  border-color:rgba(239,68,68,.35) }
+.pill .dot{ width:8px; height:8px; border-radius:50%; background:currentColor }
+
+/* ----- Hex grid (compact) ----- */
+/* ----- Hex grid (smaller hexagons) ----- */
+.hex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); /* ↓ narrower tiles */
+  gap: 0.5rem;                                                 /* ↓ closer spacing */
+}
+
+.hex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;                      /* ↓ tighter label spacing */
+  padding: 0.35rem;                 /* ↓ smaller padding */
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.hex-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Hexagon shape (smaller) */
+.hex {
+  width: 36px;                      /* ↓ was 48px */
+  height: 32px;                     /* ↓ was 42px */
+  display: block;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: var(--green);
+  box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.hex.down {
+  background: var(--red);
+}
+.hex.warn {
+  background: var(--amber);
+}
+
+/* Text under hex */
+.hex-label {
+  font-weight: 600;
+  font-size: 0.75rem;               /* ↓ was .82rem */
+  color: #fff;
+  opacity: 0.95;
+  text-align: center;
+}
+
+.hex-meta {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.7rem;                /* ↓ was .75rem */
+  color: var(--muted);
+}
+
+/* ----- Tooltips (optional data-tip) ----- */
+.tooltip{ position:relative }
+.tooltip[data-tip]::after{
+  content:attr(data-tip);
+  position:absolute; left:50%; transform:translateX(-50%);
+  top:calc(100% + 8px);
+  background:#111827; color:#fff;
+  padding:.5rem .6rem; border-radius:8px; font-size:.8rem;
+  white-space:pre; box-shadow:0 8px 24px rgba(0,0,0,.35);
+  opacity:0; pointer-events:none; transition:.12s;
+}
+.tooltip:hover::after{ opacity:1 }
+
+/* ----- Utilities ----- */
+.hidden{ display:none }

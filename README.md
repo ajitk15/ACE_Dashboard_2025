@@ -6,7 +6,7 @@ python app.py
 
 #ace app
 uvicorn ace:app --reload --port 8000
-http://127.0.0.1:8000/ace/health?host=hoatname&port=4415
+http://127.0.0.1:8000/ace/health?host=hostname&port=4415
 ```
 Open http://localhost:5000
 
